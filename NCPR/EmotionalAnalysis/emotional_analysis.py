@@ -1,12 +1,15 @@
+import os
+
 from aip import AipNlp
 from EmotionalAnalysis.translate import translate
 
 class EmotionalAnalysis():
     def __init__(self):
-        self.app_id = '23895645'
-        self.api_key = '0pRnQGCBZbHhPESRIkLMm051'
-        self.secret_key = 'iCKFrcZQojr5f5D5cG8Up6xIIUe3Wx7z'
-        self.client = AipNlp(self.app_id, self.api_key, self.secret_key)
+        names = ("BAIDU_NLP_APP_ID", "BAIDU_NLP_API_KEY", "BAIDU_NLP_SECRET_KEY")
+        missing = [name for name in names if not os.getenv(name, "").strip()]
+        if missing:
+            raise RuntimeError("Missing Baidu NLP environment variables: " + ", ".join(missing))
+        self.client = AipNlp(*(os.environ[name].strip() for name in names))
 
     def get_score(self, content):
         return self.client.sentimentClassify(content)

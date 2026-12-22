@@ -89,7 +89,7 @@ PY
 | 组件 | 准备工作 |
 | --- | --- |
 | Go 网页服务 | 在 [CRS](CRS) 目录下配置 `chatRoom-master` 导入路径、Beego（`github.com/astaxie/beego`）和 Gorilla WebSocket。仓库未提供 `go.mod`。 |
-| Python 服务 | 准备 PyTorch、NumPy、tkinter、pandas、Requests 和百度 NLP 客户端 `aip`。使用情感分析前，请先将客户端改为从环境变量读取自己的凭据。 |
+| Python 服务 | 准备 PyTorch、NumPy、tkinter、pandas、Requests 和百度 NLP 客户端 `aip`。启动 Python 服务前，请在运行环境中设置 `BAIDU_NLP_APP_ID`、`BAIDU_NLP_API_KEY` 和 `BAIDU_NLP_SECRET_KEY`。[情感分析客户端](NCPR/EmotionalAnalysis/emotional_analysis.py)初始化时会检查这三项。 |
 | Last.fm 数据 | 以 `NCPR/` 为工作目录，准备 `tmp/last_fm/kg.pkl` 和 `tmp/last_fm/dataset.pkl`，在 `data/lastfm/Map_data/` 下放置 `tag_2_name.json` 和 `index_2_name.json`。测试模式还会从[配置的数据目录](NCPR/utils.py)读取 `UI_Interaction_data/review_dict_test.json`。 |
 | 模型文件 | 默认读取 `tmp/last_fm/FM-model-embeds/embeds-epoch-245.pkl` 和 `tmp/last_fm/RL-agent/` 下第 48000 轮的策略模型。需将嵌入文件的加载路径指向仓库中对应的文件，另行准备策略模型。 |
 | 模型加载 | [Agent.load_model](NCPR/RL_model.py) 要求传入 `hyper` 和 `method`，但[调用方](NCPR/personal_server.py)没有传入，底层的[加载函数](NCPR/utils.py)也不接收这两个参数。加载策略模型前需要统一这三处的参数。 |

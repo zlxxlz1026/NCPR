@@ -89,7 +89,7 @@ The [recording](assets/ncpr-demo.mp4) shows an earlier build. The current checko
 | Component | What to prepare |
 | --- | --- |
 | Go web service | Resolve the `chatRoom-master` imports in [CRS](CRS) with Beego (`github.com/astaxie/beego`) and Gorilla WebSocket. No `go.mod` is included. |
-| Python service | Use a Python environment with PyTorch, NumPy, tkinter, pandas, Requests and Baidu's `aip` NLP client. Before using sentiment analysis, adapt the client to read your own credentials from the environment. |
+| Python service | Use a Python environment with PyTorch, NumPy, tkinter, pandas, Requests and Baidu's `aip` NLP client. Before starting the Python service, set `BAIDU_NLP_APP_ID`, `BAIDU_NLP_API_KEY` and `BAIDU_NLP_SECRET_KEY` in its environment. The [sentiment client](NCPR/EmotionalAnalysis/emotional_analysis.py) requires all three. |
 | Last.fm data | Relative to `NCPR/`, provide `tmp/last_fm/kg.pkl`, `tmp/last_fm/dataset.pkl` and the files `tag_2_name.json` and `index_2_name.json` in `data/lastfm/Map_data/`. Test mode also reads `UI_Interaction_data/review_dict_test.json` under the [configured data directory](NCPR/utils.py). |
 | Model files | The defaults expect `tmp/last_fm/FM-model-embeds/embeds-epoch-245.pkl` and a matching epoch-48000 policy under `tmp/last_fm/RL-agent/`. Point the loader at the bundled embeddings. The policy checkpoint is missing. |
 | Checkpoint loading | [Agent.load_model](NCPR/RL_model.py) requires `hyper` and `method`. The [caller](NCPR/personal_server.py) omits them and the [loader](NCPR/utils.py) does not accept them. Align the three signatures before loading the policy. |
